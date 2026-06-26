@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Comment": "Attach to the EC2/ECS instance role. Replace ACCOUNT_ID and DB_RESOURCE_ID (the cluster's dbi-resource-id, e.g. cluster-ABC123...).",
+  "Statement": [
+    {
+      "Sid": "S3GangsheetStorage",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject", "s3:ListBucket"],
+      "Resource": [
+        "arn:aws:s3:::gangsheet-storage",
+        "arn:aws:s3:::gangsheet-storage/*"
+      ]
+    },
+    {
+      "Sid": "RdsIamConnect",
+      "Effect": "Allow",
+      "Action": ["rds-db:connect"],
+      "Resource": [
+        "arn:aws:rds-db:us-east-1:ACCOUNT_ID:dbuser:DB_RESOURCE_ID/gangsheet_app"
+      ]
+    }
+  ]
+}
