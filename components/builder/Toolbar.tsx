@@ -62,7 +62,7 @@ export default function Toolbar() {
   const deleteSelected = useBuilder((s) => s.deleteSelected);
   const setShowShortcuts = useBuilder((s) => s.setShowShortcuts);
   const setShowQualityCheck = useBuilder((s) => s.setShowQualityCheck);
-  const setShowExportHistory = useBuilder((s) => s.setShowxHistory);
+  const setShowExportHistory = useBuilder((s) => s.setShowExportHistory);
   const setShowAuthModal = useBuilder((s) => s.setShowAuthModal);
   const { configured: authConfigured, email } = useAuth();
   const resetProject = useBuilder((s) => s.resetProject);
